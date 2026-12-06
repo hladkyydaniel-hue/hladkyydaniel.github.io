@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Práctica paso a paso: clúster de tres máquinas virtuales con Vagrant, VirtualBox y un servidor DNS BIND9.">
+    <title>Práctica Vagrant | Daniel Hladkyy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+    <div class="container bar">
+        <a class="logo" href="index.html">Daniel Hladkyy</a>
+        <nav aria-label="Principal">
+            <ul class="menu">
+                <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+                <li><a href="index.html#vagrant">Experiencia</a></li>
+                <li><a href="index.html#proyectos">Proyectos</a></li>
+                <li><a href="index.html#habilidades">Habilidades</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="contenido" class="article">
+
+    <div class="container narrow">
+        <p class="back"><a href="index.html#vagrant">Volver al portafolio</a></p>
+
+        <h1>Clúster de tres máquinas virtuales con Vagrant</h1>
+        <p class="lead">
+            Práctica de clase en la que automaticé un pequeño laboratorio: dos nodos y un servidor DNS,
+            todo definido en un <code>Vagrantfile</code> y configurado con scripts de shell. Esta página
+            resume qué monté, cómo lo comprobé y qué problemas encontré.
+        </p>
+        <p class="tags"><span>Vagrant 2.4.9</span><span>VirtualBox</span><span>Ubuntu 20.04</span><span>BIND9</span><span>CachyOS</span></p>
+    </div>
+
+    <section class="section">
+        <div class="container narrow">
+            <h2>Resumen</h2>
+            <ul class="contact">
+                <li><span>Anfitrión</span>Mi portátil con CachyOS (Arch Linux)</li>
+                <li><span>Hipervisor</span>VirtualBox, gestionado por Vagrant</li>
+                <li><span>Imagen base</span><code>ubuntu/focal64</code> (Ubuntu 20.04 LTS)</li>
+                <li><span>Red</span>Red privada 192.168.56.0/24 entre las máquinas y el anfitrión</li>
+                <li><span>Configuración</span>Un script de shell por máquina, ejecutado al arrancar</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container narrow">
+            <h2>Arquitectura</h2>
+
+            <figure class="diagram">
+                <svg viewBox="0 0 640 300" role="img" aria-labelledby="dg-title dg-desc">
+                    <title id="dg-title">Esquema del laboratorio</title>
+                    <desc id="dg-desc">El anfitrión CachyOS está conectado por la red privada 192.168.56.0/24 a nodo1 (192.168.56.101), nodo2 (192.168.56.102) y dns (192.168.56.103). El puerto 8081 del anfitrión se reenvía al puerto 80 de nodo1.</desc>
+
+                    <rect class="d-box d-host" x="20" y="100" width="160" height="100" rx="10"/>
+                    <text class="d-t d-strong" x="100" y="140" text-anchor="middle">Anfitrión</text>
+                    <text class="d-t" x="100" y="162" text-anchor="middle">CachyOS</text>
+                    <text class="d-t d-mono" x="100" y="184" text-anchor="middle">localhost:8081</text>
+
+                    <line class="d-line" x1="180" y1="150" x2="250" y2="150"/>
+                    <line class="d-line" x1="250" y1="50" x2="250" y2="250"/>
+                    <line class="d-line" x1="250" y1="50" x2="290" y2="50"/>
+                    <line class="d-line" x1="250" y1="150" x2="290" y2="150"/>
+                    <line class="d-line" x1="250" y1="250" x2="290" y2="250"/>
+                    <text class="d-t d-small" x="215" y="134" text-anchor="middle">red privada</text>
+                    <text class="d-t d-small d-mono" x="215" y="172" text-anchor="middle">192.168.56.0/24</text>
+
+                    <rect class="d-box" x="290" y="20" width="330" height="60" rx="10"/>
+                    <text class="d-t d-strong" x="310" y="46">nodo1</text>
+                    <text class="d-t d-mono" x="310" y="66">192.168.56.101</text>
+                    <text class="d-t d-small" x="600" y="46" text-anchor="end">1 GB RAM, 1 CPU</text>
+                    <text class="d-t d-small" x="600" y="66" text-anchor="end">Apache (puerto 80)</text>
+
+                    <rect class="d-box" x="290" y="120" width="330" height="60" rx="10"/>
+                    <text class="d-t d-strong" x="310" y="146">nodo2</text>
+                    <text class="d-t d-mono" x="310" y="166">192.168.56.102</text>
+                    <text class="d-t d-small" x="600" y="146" text-anchor="end">1 GB RAM, 1 CPU</text>
+
+                    <rect class="d-box d-accent" x="290" y="220" width="330" height="60" rx="10"/>
+                    <text class="d-t d-strong" x="310" y="246">dns</text>
+                    <text class="d-t d-mono" x="310" y="266">192.168.56.103</text>
+                    <text class="d-t d-small" x="600" y="246" text-anchor="end">512 MB RAM, 1 CPU</text>
+                    <text class="d-t d-small" x="600" y="266" text-anchor="end">BIND9, zona example.local</text>
+                </svg>
+            </figure>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Máquina</th><th>IP</th><th>RAM</th><th>Función</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>nodo1</td><td>192.168.56.101</td><td>1024 MB</td><td>Nodo de pruebas con Apache</td></tr>
+                        <tr><td>nodo2</td><td>192.168.56.102</td><td>1024 MB</td><td>Nodo de pruebas</td></tr>
+                        <tr><td>dns</td><td>192.168.56.103</td><td>512 MB</td><td>Servidor DNS (BIND9)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container narrow">
+            <h2>Paso a paso</h2>
+
+            <ol class="steps">
+                <li>
+                    <h3>Preparar el anfitrión</h3>
+                    <p>Actualicé el sistema, instalé <code>paru</code> para poder usar el repositorio AUR e instalé Vagrant desde ahí. Después comprobé la versión y añadí dos plugins.</p>
+<pre class="code"><code>sudo pacman -Syu
+sudo pacman -S paru
+paru -S vagrant
+vagrant --version
+vagrant plugin install vagrant-vbguest
+vagrant plugin install vagrant-hostmanager</code></pre>
+                </li>
+
+                <li>
+                    <h3>Crear el proyecto y el Vagrantfile</h3>
+                    <p>Creé una carpeta de trabajo con las subcarpetas <code>shared</code> (compartida con las máquinas) y <code>provision</code> (scripts de configuración), y escribí el <code>Vagrantfile</code> a partir de la guía del profesor.</p>
+<pre class="code"><code>mkdir -p ~/vagrant/cluster/shared ~/vagrant/cluster/provision</code></pre>
+<pre class="code"><code>Vagrant.configure("2") do |config|
+  # Evita que Vagrant genere una clave SSH nueva por cada VM
+  config.ssh.insert_key = false
+  # Carpeta compartida: host (./shared) -> guest (/vagrant_shared)
+  config.vm.synced_folder "./shared", "/vagrant_shared", create: true
+
+  box = "ubuntu/focal64"
+  base_network = "192.168.56."
+
+  config.vm.define :nodo1 do |nodo1|
+    nodo1.vm.box = box
+    nodo1.vm.hostname = "nodo1"
+    nodo1.vm.network :private_network, ip: "#{base_network}101"
+    nodo1.vm.network "forwarded_port", guest: 80, host: 8081
+
+    nodo1.vm.provider "virtualbox" do |vb|
+      vb.name = "vagrant-nodo1"
+      vb.memory = 1024
+      vb.cpus = 1
+    end
+
+    nodo1.vm.provision "shell", path: "provision/nodo1.sh"
+  end
+
+  # nodo2 (.102, 1024 MB) y dns (.103, 512 MB) siguen el mismo patrón
+end</code></pre>
+                </li>
+
+                <li>
+                    <h3>Escribir los scripts de aprovisionamiento</h3>
+                    <p>Cada máquina ejecuta su propio script al crearse. Los nodos instalan herramientas básicas, registran los nombres del laboratorio en <code>/etc/hosts</code> y dejan un archivo en la carpeta compartida para comprobar que funciona.</p>
+<pre class="code"><code>#!/usr/bin/env bash
+set -eux
+
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y vim curl dnsutils
+
+cat >> /etc/hosts &lt;&lt;'EOF'
+192.168.56.101 nodo1 nodo1.example.local
+192.168.56.102 nodo2 nodo2.example.local
+192.168.56.103 dns dns.example.local
+EOF
+
+mkdir -p /vagrant_shared
+echo "Archivo creado por nodo1" &gt; /vagrant_shared/nodo1.txt</code></pre>
+                    <p>El script del servidor DNS instala BIND9, declara la zona <code>example.local</code> con registros A para las tres máquinas y hace una consulta de prueba al terminar.</p>
+<pre class="code"><code>cat &gt; /etc/bind/zones/db.example.local &lt;&lt;'EOF'
+$TTL 604800
+@ IN SOA dns.example.local. admin.example.local. (
+ 2 604800 86400 2419200 604800 )
+@ IN NS dns.example.local.
+dns   IN A 192.168.56.103
+nodo1 IN A 192.168.56.101
+nodo2 IN A 192.168.56.102
+EOF
+
+systemctl restart bind9
+systemctl enable bind9
+dig @127.0.0.1 nodo1.example.local +short || true</code></pre>
+                </li>
+
+                <li>
+                    <h3>Validar y levantar el entorno</h3>
+<pre class="code"><code>vagrant validate
+vagrant up</code></pre>
+                    <p>También probé a arrancar solo algunas máquinas con <code>vagrant up nodo2 dns</code>.</p>
+                </li>
+
+                <li>
+                    <h3>Comprobar red y DNS</h3>
+                    <p>Desde nodo1 hice ping a nodo2 (sin pérdida de paquetes y con latencias de alrededor de 1 ms) y pregunté al servidor DNS por los dos nodos. Después repetí las consultas desde mi equipo anfitrión, y también respondieron.</p>
+<pre class="code"><code>vagrant ssh nodo1
+ping -c 2 192.168.56.102
+dig @192.168.56.103 nodo2.example.local
+
+# desde el anfitrión
+dig @192.168.56.103 nodo1.example.local</code></pre>
+                    <p>Además añadí las tres entradas a <code>/etc/hosts</code> del anfitrión para poder usar los nombres directamente.</p>
+                </li>
+
+                <li>
+                    <h3>Publicar un servicio web</h3>
+                    <p>Añadí al <code>Vagrantfile</code> el reenvío del puerto 80 de nodo1 al 8081 del anfitrión, reinicié la máquina, instalé Apache y abrí <code>http://localhost:8081</code> en el navegador, donde apareció la página por defecto.</p>
+<pre class="code"><code>vagrant reload nodo1
+vagrant ssh nodo1
+sudo apt update
+sudo apt install apache2 -y
+exit</code></pre>
+                </li>
+
+                <li>
+                    <h3>Guardar instantáneas</h3>
+                    <p>Con todo funcionando, guardé una instantánea de cada máquina para poder volver a este punto cuando haga falta.</p>
+<pre class="code"><code>vagrant snapshot save nodo1 estado_inicial
+vagrant snapshot save nodo2 estado_inicial
+vagrant snapshot save dns estado_inicial
+vagrant snapshot list nodo1</code></pre>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container narrow">
+            <h2>Problemas y aprendizajes</h2>
+
+            <ul class="notes">
+                <li>
+                    <h3>Un plugin que daba problemas</h3>
+                    <p>El plugin <code>vagrant-vbguest</code> causó incompatibilidades al arrancar las máquinas. Lo desinstalé, comprobé la lista de plugins y volví a levantar las máquinas sin él.</p>
+                </li>
+                <li>
+                    <h3>El dominio <code>.local</code> está reservado</h3>
+                    <p><code>dig</code> avisa de que <code>.local</code> se reserva para multicast DNS (mDNS). Para el laboratorio funciona, pero en un entorno real usaría un dominio propio o un subdominio de uno que controlase.</p>
+                </li>
+                <li>
+                    <h3>Un solo comando para reconstruirlo todo</h3>
+                    <p>Como el entorno está definido en archivos, puedo borrarlo y volver a crearlo con <code>vagrant destroy</code> y <code>vagrant up</code>. Eso es justo lo que hace útil la infraestructura como código.</p>
+                </li>
+                <li>
+                    <h3>Arch y el repositorio AUR</h3>
+                    <p>En CachyOS, Vagrant no está en los repositorios oficiales, así que aprendí a instalarlo con un asistente de AUR (<code>paru</code>) en lugar de <code>apt</code>.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Daniel Hladkyy</p>
+    </div>
+</footer>
+
+</body>
+</html>

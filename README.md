@@ -1,2 +1,3 @@
 # hladkyydaniel.github.io
-Esta es la descripción que he escrito yo
+
+Portafolio personal de Daniel Hladkyy (ASIR), publicado con GitHub Pages.
