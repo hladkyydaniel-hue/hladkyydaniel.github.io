@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolio de Daniel Hladkyy, estudiante de ASIR: Linux, redes, virtualización y automatización.">
+    <meta name="description" content="Portafolio de Daniel Hladkyy: estudiante de ASIR con prácticas como técnico de redes, Linux, virtualización y automatización con Vagrant.">
     <meta name="author" content="Daniel Hladkyy">
-    <title>Daniel Hladkyy | Portafolio ASIR</title>
+    <title>Daniel Hladkyy | Técnico de redes y sistemas en formación</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,13 @@
 
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
+    <symbol id="i-talk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+</svg>
+
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header">
@@ -22,10 +29,10 @@
         <a class="logo" href="#inicio">Daniel Hladkyy</a>
         <nav aria-label="Principal">
             <ul class="menu">
-                <li><a href="#sobre-mi">Sobre mí</a></li>
-                <li><a href="#vagrant">Experiencia</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#aporto">Qué aporto</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#proyecto">Proyecto</a></li>
+                <li><a href="#formacion">Formación</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
         </nav>
@@ -37,123 +44,221 @@
     <section class="hero" id="inicio">
         <div class="container hero-grid">
             <div class="hero-text">
-                <h1>Administro sistemas y redes, y me gusta automatizarlo.</h1>
+                <p class="chip">Disponible a partir del verano de 2027</p>
+                <h1>Daniel Hladkyy</h1>
+                <p class="role">Técnico de redes y sistemas en formación</p>
                 <p class="lead">
-                    Soy Daniel Hladkyy, estudiante de Administración de Sistemas Informáticos en Red (ASIR).
-                    Trabajo con Linux, redes, virtualización y ciberseguridad.
+                    Estudio el grado superior de Administración de Sistemas Informáticos en Red (ASIR)
+                    y ya he hecho prácticas como técnico de redes en dos empresas de fibra.
+                    Me gusta montar laboratorios con Linux y automatizarlos.
                 </p>
                 <div class="actions">
-                    <a href="#vagrant" class="btn">Ver mi proyecto con Vagrant</a>
+                    <a href="#proyecto" class="btn">Ver mi proyecto con Vagrant</a>
                     <a href="#contacto" class="btn btn-ghost">Contactar</a>
                 </div>
             </div>
 
             <div class="hero-photo">
-                <img src="img/daniel_fondo_azul.png" width="448" height="597" alt="Retrato de Daniel Hladkyy">
+                <img src="img/daniel.jpg" width="448" height="597" alt="Retrato de Daniel Hladkyy">
             </div>
         </div>
     </section>
 
-    <section id="sobre-mi" class="section">
-        <div class="container narrow">
-            <h2>Sobre mí</h2>
-            <p>
-                Estudio ASIR y me interesa todo lo que hay entre el cable y la aplicación: servidores,
-                redes, virtualización y automatización. Prefiero montar los entornos yo mismo y dejarlos
-                documentados para poder repetirlos.
-            </p>
-            <p>
-                Uso Linux a diario (actualmente CachyOS) y voy sumando proyectos prácticos
-                a este portafolio a medida que los termino.
-            </p>
+    <div class="container">
+        <div class="stats">
+            <div class="stat"><b>2</b><span>prácticas como técnico de redes</span></div>
+            <div class="stat"><b>3 VM</b><span>laboratorio automatizado con Vagrant</span></div>
+            <div class="stat"><b>B2</b><span>inglés, y español nativo</span></div>
+            <div class="stat"><b>2027</b><span>termino el grado superior</span></div>
+        </div>
+    </div>
+
+    <section id="aporto" class="section">
+        <div class="container">
+            <h2>Qué puedo aportar</h2>
+
+            <div class="skills-grid">
+                <div class="skill">
+                    <svg aria-hidden="true"><use href="#i-net"/></svg>
+                    <h3>Soporte de redes</h3>
+                    <p>Prácticas en Ole Fibra y Avanza Fibra: evaluación y resolución de incidencias y uso de herramientas de red.</p>
+                </div>
+                <div class="skill">
+                    <svg aria-hidden="true"><use href="#i-linux"/></svg>
+                    <h3>Linux y virtualización</h3>
+                    <p>Uso Linux a diario (CachyOS, Ubuntu) y monto máquinas virtuales con VirtualBox.</p>
+                </div>
+                <div class="skill">
+                    <svg aria-hidden="true"><use href="#i-auto"/></svg>
+                    <h3>Automatización</h3>
+                    <p>Entornos que se levantan y se destruyen con un comando, usando Vagrant y scripts de shell.</p>
+                </div>
+                <div class="skill">
+                    <svg aria-hidden="true"><use href="#i-talk"/></svg>
+                    <h3>Trato con clientes</h3>
+                    <p>Atención en español e inglés, también con clientes de otros países, y trabajo en equipo.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="vagrant" class="section featured">
+    <section id="experiencia" class="section">
         <div class="container">
             <h2>Experiencia</h2>
 
-            <div class="feature-grid">
-                <div class="feature-text">
-                    <h3>Clúster de 3 máquinas con Vagrant, DNS propio y aprovisionamiento automático</h3>
-                    <p>
-                        Práctica de clase en la que levanté con un solo <code>Vagrantfile</code> tres máquinas
-                        Ubuntu 20.04 sobre VirtualBox, conectadas por una red privada. Dos nodos y un servidor DNS
-                        con BIND9 que resuelve los nombres de todo el laboratorio, incluso desde mi equipo anfitrión.
-                    </p>
-
-                    <ul class="facts">
-                        <li><strong>Infraestructura como código</strong> Tres VM con IP fija (192.168.56.101 a .103), recursos definidos por máquina y una carpeta compartida con el anfitrión.</li>
-                        <li><strong>Aprovisionamiento</strong> Un script de shell por máquina instala paquetes, rellena <code>/etc/hosts</code> y, en el servidor DNS, crea la zona <code>example.local</code>.</li>
-                        <li><strong>Comprobación</strong> Conectividad entre nodos con <code>ping</code>, resolución de nombres con <code>dig</code> y acceso a Apache desde el navegador por reenvío de puertos.</li>
-                        <li><strong>Gestión</strong> Instantáneas de cada máquina para volver a un estado conocido, y arranque selectivo de máquinas.</li>
-                    </ul>
-
-                    <p class="tags" aria-label="Tecnologías">
-                        <span>Vagrant</span><span>VirtualBox</span><span>Ubuntu 20.04</span><span>BIND9</span><span>Shell</span><span>Apache</span><span>CachyOS</span>
-                    </p>
-
-                    <a class="text-link" href="practica-vagrant.html">Leer la práctica completa</a>
-                </div>
-
-                <div class="terminal" role="img" aria-label="Comandos usados en la práctica: validar, levantar, entrar por SSH, consultar el DNS y guardar instantáneas">
-                    <div class="terminal-top"><span></span><span></span><span></span></div>
-<pre><code><span class="c"># validar el Vagrantfile y levantar las 3 VM</span>
-<span class="p">$</span> vagrant validate
-<span class="p">$</span> vagrant up
-
-<span class="c"># entrar en nodo1 y consultar mi DNS</span>
-<span class="p">$</span> vagrant ssh nodo1
-<span class="p">$</span> dig @192.168.56.103 nodo2.example.local +short
-
-<span class="c"># guardar el estado de una máquina</span>
-<span class="p">$</span> vagrant snapshot save nodo1 estado_inicial</code></pre>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="proyectos" class="section">
-        <div class="container">
-            <h2>Otros proyectos</h2>
-
-            <ul class="rows">
-                <li>
-                    <h3>Servidor Linux</h3>
-                    <p>Configuración de un servidor Ubuntu con Apache, SSH y firewall.</p>
-                    <p class="tags"><span>Ubuntu</span><span>Apache</span><span>SSH</span><span>Firewall</span></p>
+            <ul class="jobs">
+                <li class="job">
+                    <p class="when">Mayo 2026 a junio 2026</p>
+                    <div>
+                        <h3>Prácticas de técnico de redes</h3>
+                        <p class="org">Avanza Fibra</p>
+                        <ul>
+                            <li>Evaluación y resolución de incidencias.</li>
+                            <li>Uso de herramientas e implementación de servicios de red.</li>
+                            <li>Atención a clientes de distintos países en otros idiomas.</li>
+                        </ul>
+                    </div>
                 </li>
-                <li>
-                    <h3>Red empresarial</h3>
-                    <p>Diseño de una red con VLANs y servicios de red.</p>
-                    <p class="tags"><span>VLAN</span><span>Cisco</span><span>Redes</span></p>
+                <li class="job">
+                    <p class="when">Marzo 2025 a junio 2025</p>
+                    <div>
+                        <h3>Prácticas de técnico de redes</h3>
+                        <p class="org">Ole Fibra</p>
+                        <ul>
+                            <li>Evaluación y resolución de incidencias.</li>
+                            <li>Uso de herramientas e implementación de servicios de red.</li>
+                            <li>Atención a clientes de distintos países en otros idiomas.</li>
+                        </ul>
+                    </div>
                 </li>
-                <li>
-                    <h3>Este portafolio</h3>
-                    <p>Mi página personal, publicada con GitHub Pages y escrita con HTML y CSS.</p>
-                    <p class="tags"><span>HTML</span><span>CSS</span><span>Git</span></p>
+            </ul>
+
+            <p class="subhead">Otras experiencias</p>
+            <ul class="jobs">
+                <li class="job minor">
+                    <p class="when">Junio 2026 a agosto 2026</p>
+                    <div>
+                        <h3>Chiringuito Calisto</h3>
+                        <ul><li>Trabajo en equipo bajo presión y atención profesional al cliente.</li></ul>
+                    </div>
+                </li>
+                <li class="job minor">
+                    <p class="when">Junio 2025 a agosto 2025</p>
+                    <div>
+                        <h3>Montavi Carpinteros S.L.</h3>
+                        <ul><li>Organización del trabajo en equipo y uso de herramientas.</li></ul>
+                    </div>
                 </li>
             </ul>
         </div>
     </section>
 
-    <section id="habilidades" class="section">
+    <section id="proyecto" class="section featured">
         <div class="container">
-            <h2>Habilidades</h2>
+            <h2>Proyecto destacado</h2>
 
-            <div class="skill-groups">
-                <div>
-                    <h3>Sistemas</h3>
-                    <p class="tags"><span>Linux</span><span>Windows Server</span><span>Docker</span><span>VirtualBox</span><span>Vagrant</span><span>Shell scripting</span><span>Apache</span></p>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Clúster de 3 máquinas con Vagrant y DNS propio</h3>
+                    <p>
+                        Con un solo <code>Vagrantfile</code> levanto tres máquinas Ubuntu en VirtualBox,
+                        conectadas por una red privada, con un servidor DNS BIND9 que resuelve los nombres
+                        del laboratorio, incluso desde mi equipo.
+                    </p>
+                    <ul class="facts">
+                        <li><strong>Automatizado</strong> IP fija, recursos por máquina y scripts de configuración.</li>
+                        <li><strong>Comprobado</strong> Conectividad con <code>ping</code>, DNS con <code>dig</code> y Apache desde el navegador.</li>
+                        <li><strong>Recuperable</strong> Instantáneas de cada máquina para volver a un estado conocido.</li>
+                    </ul>
+                    <p class="tags" aria-label="Tecnologías">
+                        <span>Vagrant</span><span>VirtualBox</span><span>Ubuntu 20.04</span><span>BIND9</span><span>Shell</span><span>Apache</span>
+                    </p>
+                    <a class="text-link" href="practica-vagrant.html">Leer la práctica completa</a>
                 </div>
-                <div>
-                    <h3>Redes</h3>
-                    <p class="tags"><span>Redes</span><span>Cisco</span><span>DNS (BIND9)</span></p>
+
+                <div class="terminal" role="img" aria-label="Comandos usados en la práctica">
+                    <div class="terminal-top"><span></span><span></span><span></span></div>
+<pre><code><span class="c"># validar y levantar las 3 VM</span>
+<span class="p">$</span> vagrant validate
+<span class="p">$</span> vagrant up
+
+<span class="c"># consultar mi servidor DNS</span>
+<span class="p">$</span> dig @192.168.56.103 nodo2.example.local
+
+<span class="c"># guardar el estado de una máquina</span>
+<span class="p">$</span> vagrant snapshot save nodo1 estado_inicial</code></pre>
                 </div>
-                <div>
-                    <h3>Desarrollo y herramientas</h3>
-                    <p class="tags"><span>HTML</span><span>CSS</span><span>Git</span><span>Python</span></p>
-                </div>
+            </div>
+
+            <div class="shots">
+                <figure>
+                    <a href="img/vagrant-vagrantfile.png"><img src="img/vagrant-vagrantfile.png" width="642" height="939" loading="lazy" alt="Vagrantfile con las tres máquinas definidas"></a>
+                    <figcaption>El Vagrantfile define las tres máquinas, la red privada y los recursos de cada una.</figcaption>
+                </figure>
+                <figure>
+                    <a href="img/vagrant-dns-script.png"><img src="img/vagrant-dns-script.png" width="699" height="698" loading="lazy" alt="Script que instala BIND9 y crea la zona example.local"></a>
+                    <figcaption>Script que instala BIND9 y crea la zona <code>example.local</code>.</figcaption>
+                </figure>
+                <figure>
+                    <a href="img/vagrant-dig-host.png"><img src="img/vagrant-dig-host.png" width="623" height="843" loading="lazy" alt="Consultas dig desde el equipo anfitrión resolviendo nodo1 y nodo2"></a>
+                    <figcaption>Desde mi equipo, el DNS del laboratorio resuelve nodo1 y nodo2.</figcaption>
+                </figure>
+                <figure>
+                    <a href="img/vagrant-apache.png"><img src="img/vagrant-apache.png" width="889" height="613" loading="lazy" alt="Página por defecto de Apache abierta en localhost:8081"></a>
+                    <figcaption>Apache de nodo1, visto desde mi navegador en <code>localhost:8081</code>.</figcaption>
+                </figure>
+            </div>
+
+            <p class="subhead">Otros proyectos</p>
+            <ul class="rows">
+                <li>
+                    <h3>Servidor Linux</h3>
+                    <p>Configuración de un servidor Ubuntu con Apache, SSH y firewall.</p>
+                </li>
+                <li>
+                    <h3>Red empresarial</h3>
+                    <p>Diseño de una red con VLANs y servicios de red.</p>
+                </li>
+                <li>
+                    <h3>Este portafolio</h3>
+                    <p>Página personal publicada con GitHub Pages, escrita con HTML y CSS.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="formacion" class="section">
+        <div class="container two-col">
+            <div>
+                <h2>Formación</h2>
+                <ul class="edu">
+                    <li>
+                        <p class="when">2025 a 2027</p>
+                        <h3>Grado superior en ASIR</h3>
+                        <p>IES Los Montesinos. Administración de Sistemas Informáticos en Red.</p>
+                    </li>
+                    <li>
+                        <p class="when">2023 a 2025</p>
+                        <h3>Grado medio en Sistemas Microinformáticos y Redes</h3>
+                        <p>IES Thiar.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h2>Idiomas</h2>
+                <ul class="langs">
+                    <li>Español <i style="--w:100%"></i><span>Nativo</span></li>
+                    <li>Inglés <i style="--w:80%"></i><span>Alto, B2</span></li>
+                    <li>Ucraniano <i style="--w:55%"></i><span>Medio</span></li>
+                    <li>Valenciano <i style="--w:30%"></i><span>Básico</span></li>
+                </ul>
+
+                <p class="subhead">Herramientas</p>
+                <p class="tags">
+                    <span>Linux</span><span>Windows Server</span><span>Docker</span><span>VirtualBox</span><span>Vagrant</span>
+                    <span>Shell</span><span>BIND9</span><span>Apache</span><span>Cisco</span><span>Git</span><span>HTML y CSS</span>
+                </p>
             </div>
         </div>
     </section>
@@ -161,11 +266,13 @@
     <section id="contacto" class="section">
         <div class="container narrow">
             <h2>Contacto</h2>
-            <p>Si quieres hablar de un proyecto, unas prácticas o cualquier otra cosa, escríbeme.</p>
+            <p>Busco oportunidades a partir del verano de 2027. Si quieres hablar de un proyecto o de unas prácticas, escríbeme.</p>
 
             <ul class="contact">
                 <li><span>Correo</span><a href="mailto:hladkyydaniel@gmail.com">hladkyydaniel@gmail.com</a></li>
                 <li><span>GitHub</span><a href="https://github.com/hladkyydaniel-hue">github.com/hladkyydaniel-hue</a></li>
+                <li><span>Ubicación</span>Pilar de la Horadada</li>
+                <li><span>Teléfono</span>722780955</li>
                 <!-- EDITA AQUÍ: cuando tengas LinkedIn, descomenta esta línea con tu enlace real
                 <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/TU-USUARIO">linkedin.com/in/TU-USUARIO</a></li>
                 -->
